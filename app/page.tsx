@@ -1,4 +1,6 @@
+"use client";
 import Image from "next/image";
+import { useRef } from "react";
 
 const items = [
   {
@@ -109,6 +111,16 @@ const testimonials = [
 ];
 
 export default function Home() {
+  const servicesRef = useRef<HTMLDivElement | null>(null);
+  const aboutRef = useRef<HTMLDivElement | null>(null);
+  const testimonialRef = useRef<HTMLDivElement | null>(null);
+
+  const scrollToSection = (
+    elementRef: React.RefObject<HTMLDivElement | null>
+  ) => {
+    elementRef.current?.scrollIntoView({ behavior: "smooth" });
+  };
+
   return (
     <div className="flex flex-col h-screen">
       <div className="flex flex-col bg-green-200">
@@ -121,9 +133,24 @@ export default function Home() {
           </h4>
 
           <div className="flex flex-row gap-7 justify-center items-center">
-            <h4 className="text-black font-medium text-md">Services</h4>
-            <h4 className="text-black font-medium text-md">About Us</h4>
-            <h4 className="text-black font-medium text-md">Contact Us</h4>
+            <h4
+              onClick={() => scrollToSection(servicesRef)}
+              className="text-black font-medium text-md cursor-pointer"
+            >
+              Services
+            </h4>
+            <h4
+              onClick={() => scrollToSection(aboutRef)}
+              className="text-black font-medium text-md cursor-pointer"
+            >
+              About Us
+            </h4>
+            <h4
+              onClick={() => scrollToSection(testimonialRef)}
+              className="text-black font-medium text-md cursor-pointer"
+            >
+              Contact Us
+            </h4>
             <button
               className="text-black bg-transparent border border-green-500
                   rounded-md px-5 py-1"
@@ -166,7 +193,8 @@ export default function Home() {
           <img src="./slack.png" className="object-cover" />
         </div>
       </div>
-      <div className="flex flex-col px-20 py-20">
+
+      <div ref={servicesRef} className="flex flex-col px-20 py-20">
         <h4 className="text-green-500 font-medium text-md">What We Do</h4>
         <h4 className="text-black font-bold text-2xl mt-2">
           We provide the Perfect Solution <br /> to your business growth
@@ -224,7 +252,11 @@ export default function Home() {
           ))}
         </div>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 p-20">
+
+      <div
+        ref={aboutRef}
+        className="grid grid-cols-1 md:grid-cols-2 gap-8 p-20"
+      >
         {projects.map((project) => (
           <div key={project.id} className="flex flex-col gap-3">
             <img src={project.img} alt={project.title} className="rounded-lg" />
@@ -235,7 +267,8 @@ export default function Home() {
           </div>
         ))}
       </div>
-      <div className="flex flex-col px-20">
+
+      <div ref={testimonialRef} className="flex flex-col px-20">
         <h4 className="text-green-400 font-medium">TESTIMONIALS</h4>
         <h4 className="text-black font-bold text-2xl mt-5">
           See what our customer <br /> say about us
