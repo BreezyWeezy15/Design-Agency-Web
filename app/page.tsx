@@ -194,13 +194,13 @@ export default function Home() {
         </div>
       </div>
 
-      <div ref={servicesRef} className="flex flex-col px-20 py-20">
+      <div ref={servicesRef} className="flex flex-col px-20 py-20 items-center justify-center">
         <h4 className="text-green-500 font-medium text-md">What We Do</h4>
-        <h4 className="text-black font-bold text-2xl mt-2">
+        <h4 className="text-black font-bold text-2xl mt-2 text-center">
           We provide the Perfect Solution <br /> to your business growth
         </h4>
 
-        <div className="flex flex-row mt-20">
+        <div className="flex flex-row mt-40">
           {items.map((item) => (
             <div className="flex flex-col" key={item.id}>
               <div
@@ -255,7 +255,7 @@ export default function Home() {
 
       <div
         ref={aboutRef}
-        className="grid grid-cols-1 md:grid-cols-2 gap-8 p-20"
+        className="grid grid-cols-1 md:grid-cols-2 gap-8 p-20 mt-20"
       >
         {projects.map((project) => (
           <div key={project.id} className="flex flex-col gap-3">
@@ -268,9 +268,9 @@ export default function Home() {
         ))}
       </div>
 
-      <div ref={testimonialRef} className="flex flex-col px-20">
+      <div ref={testimonialRef} className="flex flex-col px-20 justify-center items-center">
         <h4 className="text-green-400 font-medium">TESTIMONIALS</h4>
-        <h4 className="text-black font-bold text-2xl mt-5">
+        <h4 className="text-black font-bold text-2xl mt-5 text-center">
           See what our customer <br /> say about us
         </h4>
 
